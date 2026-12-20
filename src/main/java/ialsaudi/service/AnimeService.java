@@ -31,4 +31,9 @@ public class AnimeService {
             throw new AnimeNotFoundException(id);
         }
     }
+
+    @Transactional
+    public int addAnime(Anime anime) {
+        return animeRepository.addAnime(anime);
+    }
 }

@@ -47,4 +47,20 @@ public class AnimeRepository {
 
         return jdbcTemplate.queryForObject(sql, animeRowMapper, id);
     }
+
+    public int addAnime(Anime anime) {
+        String sql = """
+            INSERT INTO animes (title, genre, release_year, episodes, rating)
+            VALUES (?, ?, ?, ?, ?)
+            """;
+
+        return jdbcTemplate.update(
+                sql,
+                anime.getTitle(),
+                anime.getGenre(),
+                anime.getReleaseYear(),
+                anime.getEpisodes(),
+                anime.getRating()
+        );
+    }
 }

@@ -10,4 +10,9 @@ public class HomeController {
     public String home() {
         return "home";
     }
+
+    @GetMapping("/add-anime")
+    public String showAddAnimeForm() {
+        return "add-anime";
+    }
 }

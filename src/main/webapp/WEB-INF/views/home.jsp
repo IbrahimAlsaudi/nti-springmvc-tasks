@@ -61,6 +61,46 @@
             color: #a78bfa;
         }
 
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: .3s;
+            margin-left: 0;
+        }
+
+        nav a:hover {
+            color: #a78bfa;
+        }
+
+        nav .add-anime-btn {
+            background: #8b5cf6;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        nav .add-anime-btn:hover {
+            background: #7c3aed;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+        }
+
         .hero p {
             color: #c4c4d4;
             font-size: 17px;
@@ -129,16 +169,23 @@
 </head>
 
 <body>
+&#x20;\<nav>     \<div class="logo">AnimeHub ✦\</div>
 
-<nav>
-    <div class="logo">AnimeHub ✦</div>
+```
+<div class="nav-links">
+    <a href="${pageContext.request.contextPath}/home">Home</a>
+    <a href="${pageContext.request.contextPath}/anime-list">Anime List</a>
+    <a href="${pageContext.request.contextPath}/about-us">About Us</a>
 
-    <div>
-        <a href="${pageContext.request.contextPath}/home">Home</a>
-        <a href="${pageContext.request.contextPath}/anime-list">Anime List</a>
-        <a href="${pageContext.request.contextPath}/about-us">About Us</a>
-    </div>
-</nav>
+    <a class="add-anime-btn"
+       href="${pageContext.request.contextPath}/add-anime">
+        + Add Anime
+    </a>
+</div>
+```
+
+\</nav>
+
 
 <section class="hero">
     <h1>Welcome to <span>AnimeHub!</span></h1>
