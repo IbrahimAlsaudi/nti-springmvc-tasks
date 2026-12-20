@@ -1,0 +1,88 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.ialsaudi</groupId>
+  <artifactId>SpringMVC-Lap1</artifactId>
+  <packaging>war</packaging>
+  <properties>
+    <maven.compiler.release>25</maven.compiler.release>
+    <!-- lets Spring read parameter names, needed by @PathVariable Long id -->
+    <maven.compiler.parameters>true</maven.compiler.parameters>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+  <version>1.0-SNAPSHOT</version>
+  <name>SpringMVC-Lap1 Maven Webapp</name>
+  <url>http://maven.apache.org</url>
+  <dependencies>
+
+<!--    Spring web mvc, hibernate validation, jackson, jakarta servlet,-->
+    <!-- Source: https://mvnrepository.com/artifact/org.springframework/spring-webmvc -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-webmvc</artifactId>
+      <version>7.1.0</version>
+    </dependency>
+
+    <!-- Source: https://mvnrepository.com/artifact/jakarta.servlet/jakarta.servlet-api -->
+    <dependency>
+      <groupId>jakarta.servlet</groupId>
+      <artifactId>jakarta.servlet-api</artifactId>
+      <version>6.1.0</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!--  Spring JDBC -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-jdbc</artifactId>
+      <version>7.1.0</version>
+    </dependency>
+
+
+    <!--  Postgresql Driver -->
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <version>42.7.15</version>
+    </dependency>
+
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>3.8.1</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+  <build>
+    <finalName>SpringMVC-Lap1</finalName>
+
+    <plugins>
+      <!-- Maven Tomcat plugin: `mvn cargo:run` downloads Tomcat 10 automatically
+           the FIRST time (then reuses the cached copy), extracts it under
+           target/, deploys this WAR to it, and starts it  no manual Tomcat
+           install needed. Tomcat 10 is required because Spring 6 uses
+           jakarta.servlet.*, not javax.servlet.* -->
+      <plugin>
+        <groupId>org.codehaus.cargo</groupId>
+        <artifactId>cargo-maven3-plugin</artifactId>
+        <version>1.10.12</version>
+
+        <configuration>
+          <container>
+            <containerId>tomcat10x</containerId>
+            <type>installed</type>
+            <home>C:/Users/ibrah/Downloads/apache-tomcat-10.1.62-windows-x64/apache-tomcat-10.1.62</home>
+          </container>
+
+          <configuration>
+            <type>standalone</type>
+            <home>${project.build.directory}/cargo-config</home>
+            <properties>
+              <cargo.servlet.port>8080</cargo.servlet.port>
+            </properties>
+          </configuration>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
