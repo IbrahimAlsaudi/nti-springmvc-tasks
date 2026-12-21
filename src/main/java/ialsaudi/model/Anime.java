@@ -62,4 +62,8 @@ public class Anime {
     public void setRating(BigDecimal rating) {
         this.rating = rating;
     }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
 }

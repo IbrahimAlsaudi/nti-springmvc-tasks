@@ -13,7 +13,8 @@ public class AppInitializer extends AbstractAnnotationConfigDispatcherServletIni
     protected Class<?> @Nullable [] getServletConfigClasses() {
         return new Class<?>[]{WebConfig.class,
         ServiceConfig.class,
-        RepositoryConfig.class};
+        RepositoryConfig.class,
+        };
     }
 
     @Override

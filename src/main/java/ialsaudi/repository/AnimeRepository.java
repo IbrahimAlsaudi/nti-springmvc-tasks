@@ -48,19 +48,57 @@ public class AnimeRepository {
         return jdbcTemplate.queryForObject(sql, animeRowMapper, id);
     }
 
-    public int addAnime(Anime anime) {
-        String sql = """
-            INSERT INTO animes (title, genre, release_year, episodes, rating)
-            VALUES (?, ?, ?, ?, ?)
-            """;
+    public Anime save(Anime anime) {
 
-        return jdbcTemplate.update(
+        String sql = """
+        INSERT INTO animes (title, genre, release_year, episodes, rating)
+        VALUES (?, ?, ?, ?, ?)
+        RETURNING *
+        """;
+
+        return jdbcTemplate.queryForObject(
                 sql,
+                animeRowMapper,
                 anime.getTitle(),
                 anime.getGenre(),
                 anime.getReleaseYear(),
                 anime.getEpisodes(),
                 anime.getRating()
         );
+
     }
+
+    public int deleteAnime(Long id) {
+        String sql = """
+    DELETE FROM animes
+    WHERE id = ?
+    """;
+
+        return jdbcTemplate.update(
+                sql,
+                id
+        );
+    }
+
+    public Anime update(Anime anime) {
+
+        String sql = """
+        UPDATE animes
+        SET title = ?, genre = ?, release_year = ?, episodes = ?, rating = ?
+        WHERE id = ?
+        RETURNING id, title, genre, release_year, episodes, rating
+        """;
+
+        return jdbcTemplate.queryForObject(
+                sql,
+                animeRowMapper,
+                anime.getTitle(),
+                anime.getGenre(),
+                anime.getReleaseYear(),
+                anime.getEpisodes(),
+                anime.getRating(),
+                anime.getId()
+        );
+    }
+
 }
